@@ -1,0 +1,10 @@
+{
+    "metrics": {
+      "users": 240,
+      "sales": 12400,
+      "orders": 320,
+      "feedbacks": 48
+    },
+    "salesChart": [20, 35, 50, 40, 60, 75, 90]
+  }
+  

@@ -1,0 +1,757 @@
+{% set title = 'Customization Demo' %}
+{% set filename = 'demo.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="/assets/scss/iconly.scss">
+<style>
+    .demo-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 25px;
+        padding: 3rem 2rem;
+        margin-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+    
+    .demo-hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        animation: float 8s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-30px) rotate(180deg); }
+    }
+    
+    .demo-hero h2 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .demo-hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .feature-highlight {
+        background: rgba(255,255,255,0.1);
+        border-radius: 20px;
+        padding: 2rem;
+        margin: 1rem 0;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+        transition: all 0.3s ease;
+    }
+    
+    .feature-highlight:hover {
+        transform: translateY(-5px);
+        background: rgba(255,255,255,0.15);
+    }
+    
+    .feature-highlight i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+    }
+    
+    .feature-highlight h5 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+    
+    .feature-highlight p {
+        opacity: 0.9;
+        margin-bottom: 1rem;
+    }
+    
+    .demo-section {
+        padding: 3rem 0;
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    
+    .demo-section:last-child {
+        border-bottom: none;
+    }
+    
+    .demo-section h4 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        text-align: center;
+        position: relative;
+    }
+    
+    .demo-section h4::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 2px;
+    }
+    
+    .feature-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border: none;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        height: 100%;
+        position: relative;
+    }
+    
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    }
+    
+    .feature-card .card-body {
+        padding: 2rem;
+        text-align: center;
+    }
+    
+    .feature-card i {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .feature-card h5 {
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    
+    .feature-card p {
+        color: #6c757d;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+    
+    .demo-btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: none;
+        border-radius: 25px;
+        padding: 0.75rem 1.5rem;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .demo-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+    
+    .data-demo-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border: none;
+        overflow: hidden;
+        height: 100%;
+    }
+    
+    .data-demo-card .card-header {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        padding: 1.5rem;
+    }
+    
+    .data-demo-card .card-header h5 {
+        margin: 0;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+    
+    .data-demo-card .card-body {
+        padding: 2rem;
+    }
+    
+    .live-data-display {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .live-data-display .data-value {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .live-data-display .data-label {
+        color: #6c757d;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .refresh-btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: none;
+        border-radius: 25px;
+        padding: 1rem 2rem;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+    
+    .refresh-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+    
+    .code-block {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-radius: 15px;
+        padding: 1.5rem;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .code-block .status-item {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .code-block .status-item:last-child {
+        border-bottom: none;
+    }
+    
+    .interactive-demo {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 20px;
+        padding: 2rem;
+        margin: 2rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .interactive-demo::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .interactive-demo > * {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .task-input-group {
+        background: rgba(255,255,255,0.1);
+        border-radius: 15px;
+        padding: 1rem;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .task-input-group input {
+        border: none;
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        background: rgba(255,255,255,0.9);
+        color: #2c3e50;
+    }
+    
+    .task-input-group input:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+    }
+    
+    .add-task-btn {
+        background: rgba(255,255,255,0.2);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 10px;
+        padding: 0.75rem 1.5rem;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .add-task-btn:hover {
+        background: rgba(255,255,255,0.3);
+        transform: translateY(-2px);
+        color: white;
+    }
+    
+    .demo-chart {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .navigation-demo {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border: none;
+        overflow: hidden;
+        height: 100%;
+    }
+    
+    .navigation-demo .card-header {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        padding: 1.5rem;
+    }
+    
+    .navigation-demo .card-header h5 {
+        margin: 0;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+    
+    .navigation-demo .card-body {
+        padding: 1.5rem;
+    }
+    
+    .nav-list-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        color: #495057;
+        border: 1px solid transparent;
+    }
+    
+    .nav-list-item:hover {
+        background: rgba(102, 126, 234, 0.1);
+        border-color: rgba(102, 126, 234, 0.2);
+        transform: translateX(5px);
+        color: #667eea;
+    }
+    
+    .nav-list-item.active {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-color: transparent;
+    }
+    
+    .nav-list-item i {
+        margin-right: 1rem;
+        font-size: 1.2rem;
+    }
+    
+    .feature-list {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .feature-list li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        display: flex;
+        align-items: center;
+    }
+    
+    .feature-list li:last-child {
+        border-bottom: none;
+    }
+    
+    .feature-list i {
+        color: #28a745;
+        margin-right: 1rem;
+        font-size: 1.1rem;
+    }
+    
+    @media (max-width: 768px) {
+        .demo-hero {
+            padding: 2rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .demo-hero h2 {
+            font-size: 2rem;
+        }
+        
+        .demo-hero p {
+            font-size: 1rem;
+        }
+        
+        .feature-highlight {
+            margin: 0.5rem 0;
+        }
+        
+        .demo-section {
+            padding: 2rem 0;
+        }
+        
+        .feature-card {
+            margin-bottom: 1rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .demo-hero h2 {
+            font-size: 1.5rem;
+        }
+        
+        .feature-card .card-body {
+            padding: 1.5rem;
+        }
+        
+        .live-data-display .data-value {
+            font-size: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="demo-hero">
+        <h2>🚀 Enhanced Mazer Dashboard</h2>
+        <p>Experience the power of modern front-end development with data-driven components</p>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="feature-highlight">
+                    <i class="bi bi-database"></i>
+                    <h5>Data Integration</h5>
+                    <p>Real-time data binding with fallback handling</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-highlight">
+                    <i class="bi bi-phone"></i>
+                    <h5>Responsive Design</h5>
+                    <p>Mobile-first approach with Bootstrap 5</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-highlight">
+                    <i class="bi bi-gear"></i>
+                    <h5>Modern JavaScript</h5>
+                    <p>ES6+ features and class-based architecture</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <!-- Features Overview -->
+    <div class="demo-section">
+        <h4>✨ Key Features</h4>
+        <div class="row">
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="feature-card">
+                    <div class="card-body">
+                        <i class="bi bi-graph-up"></i>
+                        <h5>Dynamic Charts</h5>
+                        <p>Interactive ApexCharts with real-time data updates and responsive design</p>
+                        <button class="demo-btn" onclick="showChartDemo()">View Demo</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="feature-card">
+                    <div class="card-body">
+                        <i class="bi bi-search"></i>
+                        <h5>Advanced Search</h5>
+                        <p>Real-time search and filtering capabilities with instant results</p>
+                        <button class="demo-btn" onclick="showSearchDemo()">View Demo</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="feature-card">
+                    <div class="card-body">
+                        <i class="bi bi-phone"></i>
+                        <h5>Responsive Layout</h5>
+                        <p>Mobile-optimized design that works perfectly across all devices</p>
+                        <button class="demo-btn" onclick="showResponsiveDemo()">View Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Integration Demo -->
+    <div class="demo-section">
+        <h4>📊 Data Integration Demo</h4>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="data-demo-card">
+                    <div class="card-header">
+                        <h5>Live Data Display</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="live-data-display">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="data-value text-primary" id="demoUsers">0</div>
+                                    <div class="data-label">Total Users</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="data-value text-success" id="demoRevenue">$0</div>
+                                    <div class="data-label">Revenue</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="refresh-btn" onclick="refreshDemoData()">
+                            <i class="bi bi-arrow-clockwise me-2"></i>Refresh Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="data-demo-card">
+                    <div class="card-header">
+                        <h5>Data Source Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+                            <div class="status-item text-success">✓ Connected to data.json</div>
+                            <div class="status-item text-info">✓ Fallback data available</div>
+                            <div class="status-item text-primary">✓ Real-time updates enabled</div>
+                            <div class="status-item text-warning">✓ Error handling implemented</div>
+                        </div>
+                        <button class="demo-btn w-100 mt-3" onclick="showDataStructure()">
+                            View Data Structure
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Components Demo -->
+    <div class="demo-section">
+        <h4>🎮 Interactive Components</h4>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="data-demo-card">
+                    <div class="card-header">
+                        <h5>Task Management</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="demoTasksContainer">
+                            <!-- Demo tasks will be populated here -->
+                        </div>
+                        <div class="task-input-group mt-3">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="newTaskInput" placeholder="Enter new task...">
+                                <button class="add-task-btn" onclick="addDemoTask()">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="data-demo-card">
+                    <div class="card-header">
+                        <h5>Status Management</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Change Task Status:</label>
+                            <select class="form-select" id="statusSelect">
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <button class="demo-btn w-100 mb-3" onclick="updateTaskStatus()">Update Status</button>
+                        <hr>
+                        <div class="text-center">
+                            <h6>Status Distribution</h6>
+                            <div id="statusChart" class="demo-chart">
+                                <!-- Status chart will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart Demo -->
+    <div class="demo-section">
+        <h4>📈 Chart Demonstrations</h4>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="data-demo-card">
+                    <div class="card-header">
+                        <h5>Sales Performance</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="demoSalesChart"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="data-demo-card">
+                    <div class="card-header">
+                        <h5>User Demographics</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="demoDemographicsChart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Code Examples -->
+    <div class="demo-section">
+        <h4>💻 Code Examples</h4>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="data-demo-card">
+                    <div class="card-header">
+                        <h5>JavaScript Class Structure</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+class DashboardManager {
+    constructor() {
+        this.data = null;
+        this.charts = {};
+        this.init();
+    }
+    
+    async init() {
+        await this.loadData();
+        this.updateDashboard();
+        this.initializeCharts();
+    }
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="data-demo-card">
+                    <div class="card-header">
+                        <h5>Data Binding Example</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+// Dynamic data binding
+document.getElementById('totalUsers')
+    .textContent = this.data.totalUsers
+        .toLocaleString();
+
+// Real-time updates
+this.updateStats();
+this.updateRecentOrders();
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Demo -->
+    <div class="demo-section">
+        <h4>🧭 Navigation & Routing</h4>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="navigation-demo">
+                    <div class="card-header">
+                        <h5>Available Pages</h5>
+                    </div>
+                    <div class="card-body">
+                        <a href="index.html" class="nav-list-item">
+                            <i class="bi bi-grid"></i>Dashboard
+                        </a>
+                        <a href="orders.html" class="nav-list-item">
+                            <i class="bi bi-cart"></i>Orders Management
+                        </a>
+                        <a href="demo.html" class="nav-list-item active">
+                            <i class="bi bi-play-circle"></i>Customization Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="data-demo-card">
+                    <div class="card-header">
+                        <h5>Feature Highlights</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="feature-list">
+                            <li>
+                                <i class="bi bi-check-circle"></i>
+                                Enhanced Dashboard with real-time data
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle"></i>
+                                New Orders Management page
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle"></i>
+                                Interactive charts and visualizations
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle"></i>
+                                Responsive design for all devices
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle"></i>
+                                Modern JavaScript architecture
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/extensions/apexcharts/apexcharts.min.js"></script>
+<script src="assets/static/js/pages/demo.js"></script>
+{% endblock %}

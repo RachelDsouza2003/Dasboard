@@ -1,0 +1,16 @@
+{
+    "totalUsers": 5234,
+    "totalSales": 12900,
+    "revenue": 75800,
+    "recentOrders": [
+      { "id": 1, "customer": "John Doe", "total": 350, "status": "Completed" },
+      { "id": 2, "customer": "Jane Smith", "total": 420, "status": "Pending" },
+      { "id": 3, "customer": "Michael Lee", "total": 280, "status": "Completed" }
+    ],
+    "tasks": [
+      { "id": 1, "task": "Update landing page", "status": "In Progress" },
+      { "id": 2, "task": "Review PR #42", "status": "Pending" },
+      { "id": 3, "task": "Deploy to production", "status": "Completed" }
+    ]
+  }
+  
